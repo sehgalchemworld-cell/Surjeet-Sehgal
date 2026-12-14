@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #030712;
+    color: #f1f5f9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle HUD background radial atmosphere */
+.jarvis-canvas {
+  background-color: #030712;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% -10%, rgba(14, 165, 233, 0.14), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 85% 90%, rgba(37, 99, 235, 0.10), transparent 60%);
+}
+
+/* Reactor precision animations */
+@keyframes reactor-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reactor-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes reactor-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes reactor-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-reactor-slow {
+  animation: reactor-spin-slow 24s linear infinite;
+}
+
+.animate-reactor-reverse {
+  animation: reactor-spin-reverse 16s linear infinite;
+}
+
+.animate-reactor-fast {
+  animation: reactor-spin-slow 5.5s linear infinite;
+}
+
+.animate-reactor-breathe {
+  animation: reactor-breathe 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-reactor-wave {
+  animation: reactor-wave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reactor-slow,
+  .animate-reactor-reverse,
+  .animate-reactor-fast,
+  .animate-reactor-breathe,
+  .animate-reactor-wave {
+    animation: none;
+  }
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.38);
+}

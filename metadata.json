@@ -1,0 +1,6 @@
+{
+  "name": "NEXT JARVIS",
+  "description": "NEXT JARVIS — Personal AI Voice Assistant, Task & Reminder Manager, and Business Operations Hub for Next FutureX and Rank Rise Chemistry Gurukul.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
